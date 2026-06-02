@@ -1,0 +1,39 @@
+mcs.metadata:
+  componentName: Conversational boosting
+  description: Create generative answers from knowledge sources.
+kind: AdaptiveDialog
+modelDescription: Use this topic only for questions that should be answered from the Protocolos Activos SharePoint knowledge source.
+beginDialog:
+  kind: OnUnknownIntent
+  id: main
+  priority: -1
+  actions:
+    - kind: CreateSearchQuery
+      id: createSearchQuery_kb9Tq2
+      userInput: =System.Activity.Text
+      result: Topic.SearchQuery
+
+    - kind: SearchAndSummarizeContent
+      id: searchContent_q7Lw4m
+      variable: Topic.Answer
+      userInput: =Topic.SearchQuery.SearchQuery
+      knowledgeSources:
+        kind: SearchSpecificKnowledgeSources
+        knowledgeSources:
+          - pn_CodeAgent.knowledge.protocolos-activos.knowledge
+      fileSearchDataSource:
+        searchFilesMode:
+          kind: DoNotSearchFiles
+      webBrowsing: false
+      searchEmails: false
+      applyModelKnowledgeSetting: false
+
+    - kind: ConditionGroup
+      id: has-answer-conditions
+      conditions:
+        - id: has-answer
+          condition: =!IsBlank(Topic.Answer)
+          actions:
+            - kind: EndDialog
+              id: end-topic
+              clearTopicQueue: true

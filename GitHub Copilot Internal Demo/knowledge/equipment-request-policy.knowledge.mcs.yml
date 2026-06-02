@@ -1,0 +1,7 @@
+mcs.metadata:
+  componentName: Equipment Request Policy
+  description: Knowledge source for equipment request process, eligibility, and policy FAQs.
+kind: KnowledgeSourceConfiguration
+source:
+  kind: SharePointSearchSource
+  site: https://contoso.sharepoint.com/sites/IT/Shared%20Documents/Equipment%20Request%20Policy

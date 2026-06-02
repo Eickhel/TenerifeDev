@@ -1,0 +1,135 @@
+mcs.metadata:
+  componentName: Submit Resource Request
+  description: Collect structured company resource request data for Dataverse persistence and email notification.
+kind: AdaptiveDialog
+startBehavior: CancelOtherTopics
+modelDescription: Use this topic when the user wants to create, submit, send, or register a company resource request for equipment, software, licenses, materials, or other internal resources.
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: resourceType
+    description: The type of company resource the user wants to request, such as a laptop, monitor, software license, desk accessory, or another internal resource.
+    entity: StringPrebuiltEntity
+    shouldPromptUser: true
+
+  - kind: AutomaticTaskInput
+    propertyName: quantity
+    description: The number of units requested for the resource.
+    entity: NumberPrebuiltEntity
+    shouldPromptUser: true
+
+  - kind: AutomaticTaskInput
+    propertyName: specificRequirements
+    description: The specific requirements, technical specifications, business justification, urgency, delivery notes, or special constraints for the resource request.
+    entity: StringPrebuiltEntity
+    shouldPromptUser: true
+
+  - kind: AutomaticTaskInput
+    propertyName: requesterContact
+    description: The requester's contact email address for notifications and follow-up.
+    entity: StringPrebuiltEntity
+    shouldPromptUser: true
+
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Submit Resource Request
+    includeInOnSelectIntent: false
+    triggerQueries:
+      - Submit a resource request
+      - I need to request a company resource
+      - Request equipment for work
+      - I need a laptop and accessories
+      - Create a new resource request
+  actions:
+    - kind: SetTextVariable
+      id: setTextVariable_9k2Lm4
+      variable: Topic.requestSummary
+      value: "Resource type: {Topic.resourceType}; Quantity: {Topic.quantity}; Specific requirements: {Topic.specificRequirements}; Requester contact: {Topic.requesterContact}"
+
+    - kind: SetTextVariable
+      id: setTextVariable_q3Wm8s
+      variable: Topic.emailRecipient
+      value: eickhelmc@intelequia.com
+
+    - kind: SetTextVariable
+      id: setTextVariable_v6Nt2p
+      variable: Topic.emailSubject
+      value: "New resource request - {Topic.resourceType} ({Topic.quantity})"
+
+    - kind: SetTextVariable
+      id: setTextVariable_h7Rb5x
+      variable: Topic.emailBody
+      value: "A new company resource request was submitted. Resource type: {Topic.resourceType}. Quantity: {Topic.quantity}. Specific requirements: {Topic.specificRequirements}. Requester contact: {Topic.requesterContact}."
+
+    - kind: SetTextVariable
+      id: setTextVariable_f2Jd9q
+      variable: Topic.requestOperation
+      value: CreateResourceRequest
+
+    - kind: SetTextVariable
+      id: setTextVariable_t4Lp7n
+      variable: Topic.persistenceStore
+      value: Dataverse
+
+inputType:
+  properties:
+    resourceType:
+      displayName: resourceType
+      description: Type of resource being requested.
+      type: String
+    quantity:
+      displayName: quantity
+      description: Quantity requested.
+      type: Number
+    specificRequirements:
+      displayName: specificRequirements
+      description: Detailed requirements for the request.
+      type: String
+    requesterContact:
+      displayName: requesterContact
+      description: Contact email for notifications.
+      type: String
+
+outputType:
+  properties:
+    requestOperation:
+      displayName: requestOperation
+      description: The downstream operation that should create the resource request record.
+      type: String
+    persistenceStore:
+      displayName: persistenceStore
+      description: The persistence platform for the request.
+      type: String
+    resourceType:
+      displayName: resourceType
+      description: Type of resource requested.
+      type: String
+    quantity:
+      displayName: quantity
+      description: Quantity requested.
+      type: Number
+    specificRequirements:
+      displayName: specificRequirements
+      description: Detailed requirements for the request.
+      type: String
+    requesterContact:
+      displayName: requesterContact
+      description: Contact email for notifications.
+      type: String
+    requestSummary:
+      displayName: requestSummary
+      description: Human-readable summary of the request for logging or notifications.
+      type: String
+    emailRecipient:
+      displayName: emailRecipient
+      description: Email recipient for request notification.
+      type: String
+    emailSubject:
+      displayName: emailSubject
+      description: Email subject for the notification message.
+      type: String
+    emailBody:
+      displayName: emailBody
+      description: Email body for the notification message.
+      type: String

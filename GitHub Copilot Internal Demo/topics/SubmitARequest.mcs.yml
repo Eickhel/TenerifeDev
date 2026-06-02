@@ -1,0 +1,126 @@
+mcs.metadata:
+  componentName: Submit a request
+  description: Collects equipment request details for Dataverse row creation.
+kind: AdaptiveDialog
+startBehavior: CancelOtherTopics
+modelDescription: Use this topic when the user wants to submit an equipment request.
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: equipmentType
+    description: Requested equipment type. Allowed values: Laptop, Monitor, Keyboard, Mouse, Headset, Docking Station.
+    entity: StringPrebuiltEntity
+    shouldPromptUser: true
+
+  - kind: AutomaticTaskInput
+    propertyName: justification
+    description: Business justification for the request.
+    entity: StringPrebuiltEntity
+    shouldPromptUser: true
+
+  - kind: AutomaticTaskInput
+    propertyName: urgency
+    description: Request urgency. Allowed values: Low, Medium, High.
+    entity: StringPrebuiltEntity
+    shouldPromptUser: true
+
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Submit a request
+    includeInOnSelectIntent: false
+    triggerQueries:
+      - submit a request
+      - I need a monitor
+      - order equipment
+      - submit equipment request
+      - I need to request equipment
+
+  actions:
+    - kind: SetTextVariable
+      id: setTextVariable_v4Qm7z
+      variable: Topic.requestOperation
+      value: CreateEquipmentRequest
+
+    - kind: SetTextVariable
+      id: setTextVariable_s8Nr2j
+      variable: Topic.persistenceStore
+      value: Dataverse
+
+    - kind: SetTextVariable
+      id: setTextVariable_k5Ld1x
+      variable: Topic.dataverseTable
+      value: cr_equipmentrequest
+
+    - kind: SetTextVariable
+      id: setTextVariable_z6Yh3n
+      variable: Topic.defaultStatus
+      value: Submitted
+
+    - kind: SetTextVariable
+      id: setTextVariable_c7Wf9m
+      variable: Topic.dateRequested
+      value: =Text(Today(), "yyyy-mm-dd")
+
+    - kind: SetTextVariable
+      id: setTextVariable_x2Pt6r
+      variable: Topic.createRequestSummary
+      value: "Create Equipment Request with Equipment Type={Topic.equipmentType}; Urgency={Topic.urgency}; Justification={Topic.justification}; Status={Topic.defaultStatus}; Date Requested={Topic.dateRequested}."
+
+    - kind: SendActivity
+      id: sendActivity_8Jp3tN
+      activity: Thanks. I captured your request details and prepared submission to Dataverse with status Submitted.
+
+inputType:
+  properties:
+    equipmentType:
+      displayName: equipmentType
+      description: Requested equipment type.
+      type: String
+    justification:
+      displayName: justification
+      description: Business justification for the request.
+      type: String
+    urgency:
+      displayName: urgency
+      description: Requested urgency level.
+      type: String
+
+outputType:
+  properties:
+    requestOperation:
+      displayName: requestOperation
+      description: The downstream operation that should create an equipment request row.
+      type: String
+    persistenceStore:
+      displayName: persistenceStore
+      description: The persistence platform used for equipment requests.
+      type: String
+    dataverseTable:
+      displayName: dataverseTable
+      description: Dataverse table schema name for equipment requests.
+      type: String
+    equipmentType:
+      displayName: equipmentType
+      description: Requested equipment type.
+      type: String
+    justification:
+      displayName: justification
+      description: Business justification for the request.
+      type: String
+    urgency:
+      displayName: urgency
+      description: Requested urgency level.
+      type: String
+    defaultStatus:
+      displayName: defaultStatus
+      description: Initial status to apply when creating a request.
+      type: String
+    dateRequested:
+      displayName: dateRequested
+      description: Date when the request was submitted.
+      type: String
+    createRequestSummary:
+      displayName: createRequestSummary
+      description: Human-readable summary of the request creation payload.
+      type: String

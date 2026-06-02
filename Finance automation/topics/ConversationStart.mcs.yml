@@ -1,0 +1,15 @@
+mcs.metadata:
+  componentName: Conversation Start
+  description: This system topic triggers when the agent receives an Activity indicating the beginning of a new conversation.
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnConversationStart
+  id: main
+  actions:
+    - kind: SendActivity
+      id: sendMessage_CCB001
+      activity:
+        text:
+          - Hello, I'm the Cellnex Commercial Brief Agent. I can help generate the weekly commercial brief or analyze one section, starting with Won Opportunities.
+        speak:
+          - Hello, I'm the Cellnex Commercial Brief Agent. I can help generate the weekly commercial brief or analyze one section.

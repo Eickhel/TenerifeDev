@@ -1,0 +1,86 @@
+mcs.metadata:
+  componentName: Check my request status
+  description: Captures a request ID and prepares a Dataverse status lookup for the Equipment Request table.
+kind: AdaptiveDialog
+startBehavior: CancelOtherTopics
+modelDescription: Use this topic when the user asks to check the status of an equipment request by request ID.
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: requestId
+    description: Request identifier such as REQ-0001.
+    entity: StringPrebuiltEntity
+    shouldPromptUser: true
+
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Check my request status
+    includeInOnSelectIntent: false
+    triggerQueries:
+      - check my request
+      - status of my request
+      - where is my laptop request
+      - REQ-0001 status
+      - what is the status of request REQ-0001
+      - check equipment request status
+
+  actions:
+    - kind: SetTextVariable
+      id: setTextVariable_d7Xc1q
+      variable: Topic.requestId
+      value: =Upper(Trim(Topic.requestId))
+
+    - kind: SetTextVariable
+      id: setTextVariable_n1Pm8f
+      variable: Topic.requestOperation
+      value: CheckEquipmentRequestStatus
+
+    - kind: SetTextVariable
+      id: setTextVariable_t2Rd5b
+      variable: Topic.persistenceStore
+      value: Dataverse
+
+    - kind: SetTextVariable
+      id: setTextVariable_q9Lh4v
+      variable: Topic.dataverseTable
+      value: cr_equipmentrequest
+
+    - kind: SetTextVariable
+      id: setTextVariable_m3Fw6n
+      variable: Topic.statusLookupSummary
+      value: "Lookup Equipment Request record where Request ID equals {Topic.requestId}. Return Status and Approver Comments."
+
+    - kind: SendActivity
+      id: sendActivity_2Ks4pR
+      activity: I will check request {Topic.requestId}. If no matching request is found, I can help you escalate to IT.
+
+inputType:
+  properties:
+    requestId:
+      displayName: requestId
+      description: Request identifier used for status lookup.
+      type: String
+
+outputType:
+  properties:
+    requestOperation:
+      displayName: requestOperation
+      description: The downstream operation that should retrieve equipment request status.
+      type: String
+    persistenceStore:
+      displayName: persistenceStore
+      description: The persistence platform used for request tracking.
+      type: String
+    dataverseTable:
+      displayName: dataverseTable
+      description: Dataverse table schema name for equipment requests.
+      type: String
+    requestId:
+      displayName: requestId
+      description: Request identifier used for status lookup.
+      type: String
+    statusLookupSummary:
+      displayName: statusLookupSummary
+      description: Human-readable summary of the status lookup request.
+      type: String

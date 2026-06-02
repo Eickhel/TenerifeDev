@@ -1,0 +1,29 @@
+mcs.metadata:
+  componentName: Greeting
+  description: This topic is triggered when the user greets the agent.
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Greeting
+    includeInOnSelectIntent: false
+    triggerQueries:
+      - Good afternoon
+      - Good morning
+      - Hello
+      - Hey
+      - Hi
+
+  actions:
+    - kind: SendActivity
+      id: sendMessage_abmysR
+      activity:
+        text:
+          - Hi, I am your Equipment Request Assistant. I can help you check request status, explain the equipment request process, or connect you with IT.
+          - Try one of these: "Check my request status", "How do I request equipment?", or "Talk to IT".
+        speak:
+          - Hi, I am your Equipment Request Assistant. I can help you check request status, explain the equipment request process, or connect you with IT.
+
+    - kind: CancelAllDialogs
+      id: cancelAllDialogs_01At22

@@ -1,0 +1,46 @@
+mcs.metadata:
+  componentName: How do I request equipment?
+  description: Provides grounded guidance about equipment request policy and eligible items.
+kind: AdaptiveDialog
+startBehavior: CancelOtherTopics
+modelDescription: Use this topic when the user asks how to request equipment, what they can order, or what the equipment policy allows.
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: How do I request equipment?
+    includeInOnSelectIntent: false
+    triggerQueries:
+      - how do I request a laptop
+      - request equipment
+      - what can I order
+      - equipment policy
+      - how do I request equipment
+      - what equipment can I request
+
+  actions:
+    - kind: SearchAndSummarizeContent
+      id: search-content
+      variable: Topic.Answer
+      userInput: =System.Activity.Text
+
+    - kind: ConditionGroup
+      id: has-answer-conditions
+      conditions:
+        - id: has-answer
+          condition: =!IsBlank(Topic.Answer)
+          actions:
+            - kind: EndDialog
+              id: end-topic
+              clearTopicQueue: true
+
+      elseActions:
+        - kind: SendActivity
+          id: sendMessage_7Hk2mQ
+          activity: |-
+            You can request approved equipment such as laptops, monitors, keyboards, mice, headsets, and docking stations.
+
+            Typical process:
+            1. Submit an equipment request with the item, urgency, and justification.
+            2. Wait for review and approval.
+            3. Track the request status by Request ID.

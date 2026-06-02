@@ -1,0 +1,79 @@
+mcs.metadata:
+  componentName: Generate Weekly Brief
+  description: Collects the weekly report context needed to orchestrate the Cellnex Commercial Brief.
+kind: AdaptiveDialog
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: weekId
+    description: ISO week label for the brief, for example 2026-W19.
+    entity: StringPrebuiltEntity
+    shouldPromptUser: true
+
+  - kind: AutomaticTaskInput
+    propertyName: snapshotRange
+    description: Date range covered by the weekly files, for example 2026-05-04 to 2026-05-10.
+    entity: StringPrebuiltEntity
+    shouldPromptUser: true
+
+  - kind: AutomaticTaskInput
+    propertyName: reportFileInventory
+    description: The SharePoint folder URL or list of uploaded report files for the weekly brief, including won opportunities, created pipeline, closed lost, big deals, coverage, and prior snapshots when available.
+    entity: StringPrebuiltEntity
+    shouldPromptUser: true
+
+modelDescription: Use this topic when the user asks to generate, prepare, assemble, or run the weekly Cellnex Commercial Brief from the weekly commercial report files.
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Generate Weekly Brief
+    triggerQueries:
+      - Generate the weekly brief
+      - Create the Cellnex weekly commercial brief
+      - Produce the commercial brief for last week
+      - Assemble the finance automation weekly report
+      - Run the weekly commercial report
+
+  actions:
+    - kind: SetTextVariable
+      id: setTextVariable_CCB004
+      variable: init:Topic.briefRequest
+      value: |-
+        Generate the Cellnex Weekly Commercial Brief for {Topic.weekId} covering {Topic.snapshotRange}.
+
+        Report file inventory or folder:
+        {Topic.reportFileInventory}
+
+        Required orchestration:
+        1. Identify each report file by filename.
+        2. Use WonOpportunitiesNarration for "Won Opportunities".
+        3. Use CreatedPipelineNarration for "New Opportunities" or "Created".
+        4. Use ClosedLostNarration for "Closed Lost" when provided.
+        5. Use BigDealsNarration for >€10M and >€5M watchlists.
+        6. Use CoverageNarration for "Pipeline (Current FY)" and targets.
+        7. Use ExceptionAlertsNarration for alert-producing current/prior snapshots.
+        8. Stitch the available JSON outputs into the configured markdown brief structure and state missing-data block reasons verbatim.
+
+inputType:
+  properties:
+    weekId:
+      displayName: weekId
+      description: ISO week label for the brief.
+      type: String
+
+    snapshotRange:
+      displayName: snapshotRange
+      description: Date range covered by the weekly files.
+      type: String
+
+    reportFileInventory:
+      displayName: reportFileInventory
+      description: SharePoint folder URL or list of uploaded report files for the weekly brief.
+      type: String
+
+outputType:
+  properties:
+    briefRequest:
+      displayName: briefRequest
+      description: Structured request for the orchestrator and prompt tools to produce the weekly commercial brief.
+      type: String

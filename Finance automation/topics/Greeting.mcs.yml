@@ -1,0 +1,28 @@
+mcs.metadata:
+  componentName: Greeting
+  description: This topic is triggered when the user greets the Cellnex Commercial Brief Agent.
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Greeting
+    includeInOnSelectIntent: false
+    triggerQueries:
+      - Good afternoon
+      - Good morning
+      - Hello
+      - Hey
+      - Hi
+
+  actions:
+    - kind: SendActivity
+      id: sendMessage_CCB002
+      activity:
+        text:
+          - Hello. I can help produce the Cellnex Weekly Commercial Brief from the weekly Excel reports. You can ask me to generate the weekly brief or analyze a section such as Won Opportunities.
+        speak:
+          - Hello. I can help produce the Cellnex Weekly Commercial Brief from the weekly Excel reports.
+
+    - kind: CancelAllDialogs
+      id: cancelAllDialogs_CCB003

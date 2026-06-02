@@ -1,0 +1,80 @@
+mcs.metadata:
+  componentName: Check Resource Request Status
+  description: Collect request-status lookup data for Dataverse-backed resource request tracking.
+kind: AdaptiveDialog
+startBehavior: CancelOtherTopics
+modelDescription: Use this topic when the user wants to check the current status, progress, approval state, or fulfillment state of an existing company resource request.
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: requestId
+    description: The resource request identifier whose status should be checked.
+    entity: StringPrebuiltEntity
+    shouldPromptUser: true
+
+  - kind: AutomaticTaskInput
+    propertyName: requesterContact
+    description: The requester's contact email address so the correct request can be found and updated.
+    entity: StringPrebuiltEntity
+    shouldPromptUser: true
+
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Check Resource Request Status
+    includeInOnSelectIntent: false
+    triggerQueries:
+      - Check my resource request status
+      - What is the status of my request
+      - Has my equipment request been approved
+      - Track my resource request
+      - I want an update on my request
+  actions:
+    - kind: SetTextVariable
+      id: setTextVariable_n4Ks7m
+      variable: Topic.requestOperation
+      value: CheckResourceRequestStatus
+
+    - kind: SetTextVariable
+      id: setTextVariable_p8Xv3d
+      variable: Topic.persistenceStore
+      value: Dataverse
+
+    - kind: SetTextVariable
+      id: setTextVariable_d2Hy6r
+      variable: Topic.statusQuerySummary
+      value: "Check the latest status for resource request {Topic.requestId} and correlate it with requester contact {Topic.requesterContact}."
+
+inputType:
+  properties:
+    requestId:
+      displayName: requestId
+      description: Identifier of the request to look up.
+      type: String
+    requesterContact:
+      displayName: requesterContact
+      description: Contact email associated with the request.
+      type: String
+
+outputType:
+  properties:
+    requestOperation:
+      displayName: requestOperation
+      description: The downstream operation that should retrieve the current request status.
+      type: String
+    persistenceStore:
+      displayName: persistenceStore
+      description: The persistence platform for request tracking.
+      type: String
+    requestId:
+      displayName: requestId
+      description: Identifier of the request to look up.
+      type: String
+    requesterContact:
+      displayName: requesterContact
+      description: Contact email associated with the request.
+      type: String
+    statusQuerySummary:
+      displayName: statusQuerySummary
+      description: Human-readable summary of the status lookup request.
+      type: String

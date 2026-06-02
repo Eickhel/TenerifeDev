@@ -1,0 +1,22 @@
+mcs.metadata:
+  componentName: Fallback
+  description: This system topic triggers when the user's utterance does not match any existing topics.
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnUnknownIntent
+  id: main
+  actions:
+    - kind: ConditionGroup
+      id: conditionGroup_LktzXw
+      conditions:
+        - id: conditionItem_tlGIVo
+          condition: =System.FallbackCount < 3
+          actions:
+            - kind: SendActivity
+              id: sendMessage_QZreqo
+              activity: I'm sorry, I can only help with Protocolos Activos questions and company resource requests. Try asking a protocol question, submitting a resource request, or checking a request status.
+
+      elseActions:
+        - kind: BeginDialog
+          id: 5aXj5M
+          dialog: pn_CodeAgent.topic.Escalate

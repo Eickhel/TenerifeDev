@@ -1,0 +1,7 @@
+mcs.metadata:
+  componentName: Protocolos Activos
+  description: Internal company protocols and active procedures from the Talento Intranet SharePoint library.
+kind: KnowledgeSourceConfiguration
+source:
+  kind: SharePointSearchSource
+  site: https://intelequia.sharepoint.com/sites/TalentoIntranet/Documentos%20compartidos/Protocolos%20Activos

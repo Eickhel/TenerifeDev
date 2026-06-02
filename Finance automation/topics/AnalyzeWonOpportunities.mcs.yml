@@ -1,0 +1,120 @@
+mcs.metadata:
+  componentName: Analyze Won Opportunities
+  description: Collects the inputs needed to run the WonOpportunitiesNarration prompt tool.
+kind: AdaptiveDialog
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: weekId
+    description: ISO week label, for example 2026-W19.
+    entity: StringPrebuiltEntity
+    shouldPromptUser: true
+
+  - kind: AutomaticTaskInput
+    propertyName: snapshotRange
+    description: Date range for the Won Opportunities report, for example 2026-05-04 to 2026-05-10.
+    entity: StringPrebuiltEntity
+    shouldPromptUser: true
+
+  - kind: AutomaticTaskInput
+    propertyName: wonOpportunities
+    description: Rows from the Won Opportunities workbook table, or a file URL/location from which the Excel Online connector should list rows. Expected columns include Opportunity Name, Account Name, Opportunity Owner, Opportunity Country, Business Product Line (OPP), and Backlog (converted).
+    entity: StringPrebuiltEntity
+    shouldPromptUser: true
+
+  - kind: AutomaticTaskInput
+    propertyName: priorWeekSummary
+    description: Optional JSON string of prior week's totals by country. Use an empty string if no prior snapshot exists.
+    entity: StringPrebuiltEntity
+    shouldPromptUser: false
+
+  - kind: AutomaticTaskInput
+    propertyName: rolling4wkSummary
+    description: Optional JSON string of 4-week rolling averages by country. Use an empty string if fewer than four prior snapshots exist.
+    entity: StringPrebuiltEntity
+    shouldPromptUser: false
+
+  - kind: AutomaticTaskInput
+    propertyName: ytdAccumulated
+    description: Optional JSON string of YTD won TCV per country up to but not including this week. Use an empty string if not tracked yet.
+    entity: StringPrebuiltEntity
+    shouldPromptUser: false
+
+  - kind: AutomaticTaskInput
+    propertyName: fyTargets
+    description: Optional JSON string of per-country FY won-TCV targets. Use an empty string if not loaded.
+    entity: StringPrebuiltEntity
+    shouldPromptUser: false
+
+modelDescription: Use this topic when the user asks to analyze, test, or narrate Won Opportunities closed last week.
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Analyze Won Opportunities
+    triggerQueries:
+      - Analyze won opportunities
+      - Test the WonOpportunitiesNarration prompt
+      - Narrate the won opportunities report
+      - Analyze the Won Opportunities closed last week file
+      - Review closed won deals from last week
+
+  actions:
+    - kind: SetTextVariable
+      id: setTextVariable_CCB005
+      variable: init:Topic.wonNarrationRequest
+      value: |-
+        Run WonOpportunitiesNarration with the following inputs.
+
+        weekId: {Topic.weekId}
+        snapshotRange: {Topic.snapshotRange}
+        wonOpportunities: {Topic.wonOpportunities}
+        priorWeekSummary: {Topic.priorWeekSummary}
+        rolling4wkSummary: {Topic.rolling4wkSummary}
+        ytdAccumulated: {Topic.ytdAccumulated}
+        fyTargets: {Topic.fyTargets}
+
+        The prompt must return valid JSON only using the schema and hard rules from 0. template/won-opportunities-prompt.md.
+
+inputType:
+  properties:
+    weekId:
+      displayName: weekId
+      description: ISO week label.
+      type: String
+
+    snapshotRange:
+      displayName: snapshotRange
+      description: Date range for the Won Opportunities report.
+      type: String
+
+    wonOpportunities:
+      displayName: wonOpportunities
+      description: Rows or file location for the Won Opportunities workbook.
+      type: String
+
+    priorWeekSummary:
+      displayName: priorWeekSummary
+      description: Optional prior-week summary JSON.
+      type: String
+
+    rolling4wkSummary:
+      displayName: rolling4wkSummary
+      description: Optional four-week rolling summary JSON.
+      type: String
+
+    ytdAccumulated:
+      displayName: ytdAccumulated
+      description: Optional YTD accumulated won TCV JSON.
+      type: String
+
+    fyTargets:
+      displayName: fyTargets
+      description: Optional FY targets JSON.
+      type: String
+
+outputType:
+  properties:
+    wonNarrationRequest:
+      displayName: wonNarrationRequest
+      description: Structured request for the WonOpportunitiesNarration prompt action.
+      type: String

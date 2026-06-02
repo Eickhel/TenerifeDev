@@ -1,0 +1,112 @@
+mcs.metadata:
+  componentName: Subscribe Resource Request Updates
+  description: Collect progress-update subscription details for resource request notifications.
+kind: AdaptiveDialog
+startBehavior: CancelOtherTopics
+modelDescription: Use this topic when the user wants progress updates, follow-up notifications, or email alerts for an existing company resource request.
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: requestId
+    description: The resource request identifier for which the user wants progress updates.
+    entity: StringPrebuiltEntity
+    shouldPromptUser: true
+
+  - kind: AutomaticTaskInput
+    propertyName: requesterContact
+    description: The email address that should receive progress updates and notifications.
+    entity: StringPrebuiltEntity
+    shouldPromptUser: true
+
+  - kind: AutomaticTaskInput
+    propertyName: updateRequirements
+    description: Any preferences or notes about the updates, such as urgency, milestones, or what the user wants to be notified about.
+    entity: StringPrebuiltEntity
+    shouldPromptUser: true
+
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Subscribe Resource Request Updates
+    includeInOnSelectIntent: false
+    triggerQueries:
+      - Notify me about my resource request
+      - Send me progress updates for my request
+      - Email me when my request status changes
+      - Keep me updated on my equipment request
+      - Subscribe me to request updates
+  actions:
+    - kind: SetTextVariable
+      id: setTextVariable_k6Mw1c
+      variable: Topic.requestOperation
+      value: SubscribeResourceRequestUpdates
+
+    - kind: SetTextVariable
+      id: setTextVariable_w3Jf8n
+      variable: Topic.persistenceStore
+      value: Dataverse
+
+    - kind: SetTextVariable
+      id: setTextVariable_b5Qr2x
+      variable: Topic.notificationChannel
+      value: Email
+
+    - kind: SetTextVariable
+      id: setTextVariable_c9Tp4v
+      variable: Topic.emailRecipient
+      value: "{Topic.requesterContact}"
+
+    - kind: SetTextVariable
+      id: setTextVariable_m7Ld5s
+      variable: Topic.updateSubscriptionSummary
+      value: "Subscribe {Topic.requesterContact} to email updates for resource request {Topic.requestId}. Additional update requirements: {Topic.updateRequirements}"
+
+inputType:
+  properties:
+    requestId:
+      displayName: requestId
+      description: Identifier of the request that should receive updates.
+      type: String
+    requesterContact:
+      displayName: requesterContact
+      description: Email recipient for notifications.
+      type: String
+    updateRequirements:
+      displayName: updateRequirements
+      description: Extra update preferences or notes.
+      type: String
+
+outputType:
+  properties:
+    requestOperation:
+      displayName: requestOperation
+      description: The downstream operation that should subscribe the user to request updates.
+      type: String
+    persistenceStore:
+      displayName: persistenceStore
+      description: The persistence platform for tracking notification subscriptions.
+      type: String
+    notificationChannel:
+      displayName: notificationChannel
+      description: The communication channel for the progress updates.
+      type: String
+    requestId:
+      displayName: requestId
+      description: Identifier of the request that should receive updates.
+      type: String
+    requesterContact:
+      displayName: requesterContact
+      description: Email recipient for notifications.
+      type: String
+    updateRequirements:
+      displayName: updateRequirements
+      description: Extra update preferences or notes.
+      type: String
+    emailRecipient:
+      displayName: emailRecipient
+      description: Email address that should receive notifications.
+      type: String
+    updateSubscriptionSummary:
+      displayName: updateSubscriptionSummary
+      description: Human-readable summary of the requested progress-update subscription.
+      type: String
