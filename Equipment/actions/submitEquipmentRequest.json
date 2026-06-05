@@ -1,0 +1,9 @@
+{
+  "name": "submitEquipmentRequest",
+  "description": "Submit a new equipment request",
+  "inputs": {
+    "employeeId": "string",
+    "equipmentType": "string",
+    "justification": "string"
+  }
+}
